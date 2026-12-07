@@ -28,7 +28,7 @@
 │       ├── bend_model.joblib
 │       ├── data.txt
 │       ├── force_model.joblib
-│      └── model_config.json
+│       └── model_config.json
 ├── RESULTS/                # 推定結果の出力先（CSVデータおよび各種プロット画像）
 ├── .gitignore
 ├── requirements.txt
