@@ -1,0 +1,32 @@
+# Python キャッシュ・コンパイル済みファイル
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# 仮想環境
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE / エディタ設定
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS 固有ファイル
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ログ・一時ファイル
+*.log
+*.tmp

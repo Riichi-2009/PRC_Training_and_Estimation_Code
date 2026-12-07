@@ -1,0 +1,133 @@
+実行例
+
+Loading Bend model: EXPERIMENT_2_FORCE/MODELS/E_4_tip_force/bend_model.joblib
+Loaded model type: <class 'sklearn.compose._target.TransformedTargetRegressor'>
+Loading Force model: EXPERIMENT_2_FORCE/MODELS/E_4_tip_force/force_model.joblib
+Loaded model type: <class 'sklearn.compose._target.TransformedTargetRegressor'>
+
+===================================
+保存済みモデルの読み込み完了
+===================================
+Bend alpha : 0.03162277660168379
+Force alpha: 3.1622776601683795
+モデル保存日時: 2026-12-06T21:09:35
+サンプリング間隔の最大値: 0.0108 s
+
+===================================
+推定用データ
+===================================
+ファイル: pam_data_20261203_141623.csv
+有効データ数: 19985
+欠損値除外後の先頭除外点数: 5 points
+
+元データ数: 19985
+  時系列データ数: 19966
+  接触データ数: 10474
+  非接触データ数: 9492
+
+===================================
+Bend model による推定
+===================================
+Bend model: 推定完了
+推定対象（非接触）: 9492 samples
+推定対象外（接触）: 10474 samples
+
+===================================
+Force model による推定
+===================================
+Force model: 推定完了
+推定対象（接触）: 10474 samples
+推定対象外（非接触）: 9492 samples
+
+===================================
+推定結果の遷移区間補正
+===================================
+Bend model: 異常ピーク補正完了
+異常ピーク補正の回数: 0
+異常ピーク補正による補完: 0 samples
+曲げ角度モデル推定対象外区間の線形補間: 10005 samples
+各種補正・補間後の有効推定値: 19497 samples
+Bend model: 初期・末尾区間の評価対象外処理完了
+最初の有効推定値 index: 469
+最初の有効推定値 time: 4.690 s
+初期評価対象外サンプル数: 469
+最後の有効推定値 index: 19965
+最後の有効推定値 time: 199.650 s
+末尾評価対象外サンプル数: 0
+Bend model: 補間後の推定結果の有効性確認
+評価対象範囲内の残存NaN数: 0
+Force: 実測曲げ角度による先端力の参照値作成完了
+先端力の参照値を作成したサンプル数: 19966
+
+========== Bend model ==========
+検出された遷移回数: 0
+
+========== Force model ==========
+検出された遷移回数: 0
+
+===================================
+推定精度の評価
+===================================
+
+========== Bend model : Non-contact only ==========
+
+[Bend : 補正前・非接触区間]
+MAE  : 3.9793
+RMSE : 4.2058
+R2   : 0.8816
+
+========== Bend model : Corrected ==========
+
+[Bend : 異常ピーク補正・線形補間後]
+MAE  : 4.2308
+RMSE : 4.6209
+R2   : 0.9425
+
+========== Force model : Contact only ==========
+
+[Force : 補正前・接触区間]
+MAE  : 1.3346
+RMSE : 1.7267
+R2   : 0.8562
+
+[Force : 補正後・接触区間]
+MAE  : 1.3346
+RMSE : 1.7267
+R2   : 0.8562
+
+========== Force model : All valid intervals ==========
+
+[Force : 補正前・全有効区間]
+MAE  : 0.7181
+RMSE : 1.2572
+R2   : 0.9332
+
+[Force : 補正後・全有効区間]
+MAE  : 0.7181
+RMSE : 1.2572
+R2   : 0.9332
+
+推定結果CSVを保存しました: RESULTS/pam_data_20261203_141623_transition_corrected.csv
+遷移記録CSVを保存しました: RESULTS/pam_data_20261203_141623_bend_transition_records.csv, RESULTS/pam_data_20261203_141623_force_transition_records.csv
+
+========== Figure range ==========
+描画時間: 0.00 - 199.65 s
+描画サンプル数: 19966
+入力信号グラフを保存しました: RESULTS/pam_data_20261203_141623_input.png
+曲げ角度グラフを保存しました: RESULTS/pam_data_20261203_141623_bend_corrected.png
+外力グラフを保存しました: RESULTS/pam_data_20261203_141623_force_corrected.png
+接触状態グラフを保存しました: RESULTS/pam_data_20261203_141623_contact_state.png
+
+===================================
+すべての処理が完了しました
+===================================
+出力フォルダ: EXPERIMENT_2_FORCE/RESULTS
+
+保存ファイル：
+1. pam_data_20261203_141623_transition_corrected.csv
+2. pam_data_20261203_141623_bend_transition_records.csv
+3. pam_data_20261203_141623_force_transition_records.csv
+4. pam_data_20261203_141623_input.png
+5. pam_data_20261203_141623_bend_corrected.png
+6. pam_data_20261203_141623_force_corrected.png
+7. pam_data_20261203_141623_contact_state.png
