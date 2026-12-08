@@ -1562,7 +1562,7 @@ fig_input, axes_input = plt.subplots(
 # ------------------------------------------------------------
 
 axes_input[0].plot(
-    time_axis,
+    time_plot,
     pam_pressure_prediction[figure_mask],
     color=PAM_PRESSURE_CLR,
     linewidth=0.9,
@@ -1578,7 +1578,7 @@ axes_input[0].grid(True)
 # ------------------------------------------------------------
 
 axes_input[1].plot(
-    time_axis,
+    time_plot,
     passive_pressure_prediction[figure_mask],
     color=PAM_PASSIVE_CLR,
     linewidth=0.9,
@@ -1594,7 +1594,7 @@ axes_input[1].grid(True)
 # ------------------------------------------------------------
 
 axes_input[2].plot(
-    time_axis,
+    time_plot,
     valve_prediction[figure_mask],
     color=VALVE_VOLTAGE_CLR,
     linewidth=0.9,
