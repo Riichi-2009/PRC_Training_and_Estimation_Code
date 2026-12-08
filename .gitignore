@@ -30,3 +30,11 @@ Desktop.ini
 # ログ・一時ファイル
 *.log
 *.tmp
+
+# 研究用ファイル
+model_generate.py
+model_comparison.py
+/MODELS/A
+/MODELS/B
+/MODELS/C
+/MODELS/D
