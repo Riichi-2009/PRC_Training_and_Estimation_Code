@@ -668,7 +668,7 @@ required_cols = (
 prediction_data = prediction_data.sort_values(time_col).reset_index(drop=True)
 
 # 必要な列を抽出して欠損値を除外
-prediction_data = (prediction_data[required_cols].dropna().reset_index(drop=True))
+prediction_data = prediction_data[required_cols].dropna().reset_index(drop=True)
 
 # 欠損値除外後、先頭から指定点数を除外
 prediction_data = prediction_data.iloc[discard_initial_points:].reset_index(drop=True)
@@ -808,7 +808,7 @@ print(f"  接触データ数: {np.sum(contact_prediction)}")
 print(f"  非接触データ数: {np.sum(non_contact_prediction)}")
 
 # ============================================================
-# 10. Bend model：曲げ角度推定
+# 10. Bend model: 曲げ角度推定
 # ============================================================
 
 print("\n===================================")
@@ -845,7 +845,7 @@ print("===================================")
 Y_force_raw = np.zeros(len(X_prediction))
 # 接触データのみを用いてRidge推定
 if np.any(force_prediction_mask_file):
-    Y_force_raw[force_prediction_mask_file] = (force_model.predict(X_prediction[force_prediction_mask_file]))
+    Y_force_raw[force_prediction_mask_file] = force_model.predict(X_prediction[force_prediction_mask_file])
 # 負の推定値を0Nにクランプ
 Y_force_raw = np.maximum(Y_force_raw, 0.0)
 
@@ -867,7 +867,7 @@ print(
 # ============================================================
 
 time_prediction = prediction_data[time_col].to_numpy()[n_lags - 1:]
-time_axis = (time_prediction - time_prediction[0])
+time_axis = time_prediction - time_prediction[0]
 
 
 # ============================================================
@@ -1341,21 +1341,21 @@ result = pd.DataFrame({
     "passive_pam_pressure_kPa": passive_pressure_prediction,
     "valve_voltage_V": valve_prediction,
     "contact_state": contact_prediction.astype(int),
-    "bend_raw_evaluation_target": (bend_evaluation_mask.astype(int)),
-    "bend_evaluation_target": (bend_all_evaluation_mask.astype(int)),
-    "bend_non_contact_evaluation_target": (bend_non_contact_evaluation_mask.astype(int)),
-    "force_reference_valid": (np.isfinite(Y_force_reference_tip).astype(int)),
-    "force_evaluation_target": (force_all_evaluation_mask.astype(int)),
-    "force_contact_evaluation_target": (force_contact_evaluation_mask.astype(int)),
+    "bend_raw_evaluation_target": bend_evaluation_mask.astype(int),
+    "bend_evaluation_target": bend_all_evaluation_mask.astype(int),
+    "bend_non_contact_evaluation_target": bend_non_contact_evaluation_mask.astype(int),
+    "force_reference_valid": np.isfinite(Y_force_reference_tip).astype(int),
+    "force_evaluation_target": force_all_evaluation_mask.astype(int),
+    "force_contact_evaluation_target": force_contact_evaluation_mask.astype(int),
 
     "bend_angle_measured_deg": Y_bend_measured,
     "bend_angle_raw_deg": Y_bend_raw,
-    "bend_angle_transition_corrected_deg": (Y_bend_transition_corrected), # 異常ピーク補正後
+    "bend_angle_transition_corrected_deg": Y_bend_transition_corrected, # 異常ピーク補正後
     "bend_angle_corrected_deg": Y_bend_corrected, # 接触区間線形補間後
     "bend_transition_start": bend_transition_start.astype(int), # 異常ピーク補正関連
     "bend_transition_state": bend_transition_flag.astype(int), # 異常ピーク補正関連
     "bend_steady_state_confirmed": bend_steady_flag.astype(int), # 異常ピーク補正関連
-    "bend_initial_correction_skipped": (bend_initial_correction.astype(int)), # 異常ピーク補正関連
+    "bend_initial_correction_skipped": bend_initial_correction.astype(int), # 異常ピーク補正関連
 
     "force_measured_N": Y_force_measured,
     "force_reference_tip_N": Y_force_reference_tip,
@@ -1364,7 +1364,7 @@ result = pd.DataFrame({
     "force_transition_start": force_transition_start.astype(int), # 異常ピーク補正関連
     "force_transition_state": force_transition_flag.astype(int), # 異常ピーク補正関連
     "force_steady_state_confirmed": force_steady_flag.astype(int), # 異常ピーク補正関連
-    "force_initial_correction_skipped": (force_initial_correction.astype(int)), # 異常ピーク補正関連
+    "force_initial_correction_skipped": force_initial_correction.astype(int), # 異常ピーク補正関連
 })
 
 output_csv = (
@@ -1724,10 +1724,9 @@ ax_bend.plot(
 ax_bend.set_ylabel("Bend angle [deg]")
 ax_bend.set_xlabel("Time [s]")
 ax_bend.set_title("Bend Angle Estimation")
-ax_bend.grid(True)
-
 if LEGEND_SHOW:
     set_figure_legend(fig_bend, ax_bend)
+ax_bend.grid(True)
 
 bend_graph_path = (
     output_dir
