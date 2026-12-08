@@ -539,7 +539,7 @@ for experiment_id, csv_file in enumerate(training_csv_files):
         contact_stable_samples
     )
 
-    # 力の実測値による
+    # 力の実測値による非接触判定
     force_non_contact = detect_force_non_contact(
         force_file,
         force_non_contact_min,
