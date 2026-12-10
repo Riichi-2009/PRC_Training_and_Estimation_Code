@@ -34,6 +34,7 @@ Desktop.ini
 # 研究用ファイル
 model_generate.py
 model_comparison.py
+predict_pam_ridge_online.py
 /MODELS/A
 /MODELS/B
 /MODELS/C
@@ -44,15 +45,34 @@ model_comparison.py
 /DATA/Estimation/30mm/pam_data_20261124_112127.csv
 /DATA/Estimation/30mm/pam_data_20261124_112608.csv
 
+/DATA/Estimation/35mm_Reference
+
+/DATA/Estimation/40mm_Reference/pam_data_20261124_114954.csv
+/DATA/Estimation/40mm_Reference/pam_data_20261209_110704.csv
+/DATA/Estimation/40mm_Reference/pam_data_20261210_145747.csv
+/DATA/Estimation/40mm_Reference/pam_data_20261210_150611.csv
+
 /DATA/Estimation/45mm/pam_data_20261209_100037.csv
 /DATA/Estimation/45mm/pam_data_20261209_100503.csv
 /DATA/Estimation/45mm/pam_data_20261209_100921.csv
 /DATA/Estimation/45mm/pam_data_20261209_101356.csv
 
+/DATA/Estimation/50mm_Reference/pam_data_20261119_135007.csv
+/DATA/Estimation/50mm_Reference/pam_data_20261209_110007.csv
+/DATA/Estimation/50mm_Reference/pam_data_20261210_144324.csv
+/DATA/Estimation/50mm_Reference/pam_data_20261210_145146.csv
+
 /DATA/Estimation/55mm/pam_data_20261209_103925.csv
 /DATA/Estimation/55mm/pam_data_20261209_104353.csv
 /DATA/Estimation/55mm/pam_data_20261209_104840.csv
 /DATA/Estimation/55mm/pam_data_20261209_105309.csv
+
+/DATA/Estimation/60mm_Reference
+
+/DATA/Estimation/65mm_Reference/pam_data_20261111_113438.csv
+/DATA/Estimation/65mm_Reference/pam_data_20261111_113909.csv
+/DATA/Estimation/65mm_Reference/pam_data_20261111_114321.csv
+/DATA/Estimation/65mm_Reference/pam_data_20261209_112650.csv
 
 /DATA/Estimation/70mm/pam_data_20261119_144801.csv
 /DATA/Estimation/70mm/pam_data_20261119_145234.csv
