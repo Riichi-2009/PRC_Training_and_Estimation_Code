@@ -58,3 +58,8 @@ model_comparison.py
 /DATA/Estimation/70mm/pam_data_20261119_145234.csv
 /DATA/Estimation/70mm/pam_data_20261124_093523.csv
 /DATA/Estimation/70mm/pam_data_20261124_094017.csv
+
+/RESULTS/30mm_Comparison
+/RESULTS/45mm_Comparison
+/RESULTS/55mm_Comparison
+/RESULTS/70mm_Comparison
