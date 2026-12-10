@@ -78,8 +78,18 @@ predict_pam_ridge_online.py
 /DATA/Estimation/70mm/pam_data_20261119_145234.csv
 /DATA/Estimation/70mm/pam_data_20261124_093523.csv
 /DATA/Estimation/70mm/pam_data_20261124_094017.csv
+/DATA/Estimation/70mm/pam_data_20261210_130952.csv
+/DATA/Estimation/70mm/pam_data_20261210_131421.csv
+/DATA/Estimation/70mm/pam_data_20261210_131917.csv
+/DATA/Estimation/70mm/pam_data_20261210_132341.csv
+/DATA/Estimation/70mm/pam_data_20261210_132749.csv
 
 /RESULTS/30mm_Comparison
+/RESULTS/35mm_REFER_Comparison
+/RESULTS/40mm_REFER_Comparison
 /RESULTS/45mm_Comparison
+/RESULTS/50mm_REFER_Comparison
 /RESULTS/55mm_Comparison
+/RESULTS/60mm_REFER_Comparison
+/RESULTS/65mm_REFER_Comparison
 /RESULTS/70mm_Comparison
