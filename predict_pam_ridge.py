@@ -64,17 +64,22 @@ output_dir = Path("RESULTS")
 # グラフの一部分のみを表示させたい場合は、Trueとする
 CUT_FIGURE = False
 # 描画する時間範囲
-FIGURE_START_TIME = 150.0 # s
+FIGURE_START_TIME = 100.0 # s
 FIGURE_END_TIME = 200.0 # s
 
 # 凡例を表示させたい場合は、Trueとする
 LEGEND_SHOW = True
 # 凡例をグラフ外に表示さあせたい場合は、Trueとする
-LEGEND_OUTSIDE = True
+LEGEND_OUTSIDE = False
 # 凡例を配置する位置
 LEGEND_LOCATION = "upper left"
 # グラフ右側に凡例を配置する場合の余白
 LEGEND_RIGHT_MARGIN = 0.78
+
+# グラフのタイトル位置に関する変数
+TITLE_BEND_FORCE = -0.32
+TITLE_CONSTANT = -0.6
+TITLE_INPUT = 0.01
 
 # グラフのフォントサイズ
 plt.rcParams["font.size"] = 16
@@ -1605,8 +1610,10 @@ axes_input[2].set_xlabel("Time [s]")
 axes_input[2].set_title("Valve Voltage")
 axes_input[2].grid(True)
 
+# 全体タイトルを一番下に配置
 fig_input.suptitle(
-    "PAM Input Signals"
+    "PAM Input Signals",
+    y=TITLE_INPUT
 )
 
 if LEGEND_SHOW:
@@ -1723,7 +1730,7 @@ ax_bend.plot(
 
 ax_bend.set_ylabel("Bend angle [deg]")
 ax_bend.set_xlabel("Time [s]")
-ax_bend.set_title("Bend Angle Estimation")
+ax_bend.set_title("Bend Angle Estimation", y=TITLE_BEND_FORCE)
 if LEGEND_SHOW:
     set_figure_legend(fig_bend, ax_bend)
 ax_bend.grid(True)
@@ -1810,7 +1817,7 @@ ax_force.plot(
 
 ax_force.set_ylabel("Force [N]")
 ax_force.set_xlabel("Time [s]")
-ax_force.set_title("Force Estimation")
+ax_force.set_title("Force Estimation", y=TITLE_BEND_FORCE)
 if LEGEND_SHOW:
     set_figure_legend(fig_force, ax_force)
 ax_force.grid(True)
@@ -1834,7 +1841,7 @@ print(f"外力グラフを保存しました: {force_graph_path}")
 # ============================================================
 
 fig_contact, ax_contact = plt.subplots(
-    figsize=(14, 3)
+    figsize=(14, 4)
 )
 
 ax_contact.step(
@@ -1853,7 +1860,7 @@ ax_contact.set_yticklabels([
     "Contact"
 ])
 ax_contact.set_xlabel("Time [s]")
-ax_contact.set_title("Contact / Non-contact Detection")
+ax_contact.set_title("Contact / Non-contact Detection", y=TITLE_CONSTANT)
 if LEGEND_SHOW:
     set_figure_legend(fig_contact, ax_contact)
 ax_contact.grid(True)
