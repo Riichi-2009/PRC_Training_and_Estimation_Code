@@ -69,7 +69,7 @@ FIGURE_END_TIME = 200.0 # s
 
 # 凡例を表示させたい場合は、Trueとする
 LEGEND_SHOW = True
-# 凡例をグラフ外に表示さあせたい場合は、Trueとする
+# 凡例をグラフ外に表示させたい場合は、Trueとする
 LEGEND_OUTSIDE = False
 # 凡例を配置する位置
 LEGEND_LOCATION = "upper left"
