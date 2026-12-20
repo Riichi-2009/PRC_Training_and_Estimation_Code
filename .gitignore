@@ -39,6 +39,8 @@ predict_pam_ridge_figure.py
 /MODELS/B
 /MODELS/C
 /MODELS/D
+/MODELS/E_Experiment_1
+/MODELS/E_Experiment_2
 
 /DATA/Estimation/30mm/pam_data_20261119_140749.csv
 /DATA/Estimation/30mm/pam_data_20261119_141215.csv
