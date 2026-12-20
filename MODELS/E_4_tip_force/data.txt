@@ -309,7 +309,7 @@ Best CV MSE: 2.7764878889279516
 ===================================
 学習済みモデルの保存完了
 ===================================
-保存先: /Users/matsui/Downloads/卒論/Analysis/EXPERIMENT_2_FORCE/MODELS/E_4_tip_force
+保存先: /EXPERIMENT_2_FORCE/MODELS/E_4_tip_force
  - bend_model.joblib
  - force_model.joblib
  - model_config.json

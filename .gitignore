@@ -34,6 +34,7 @@ Desktop.ini
 # 研究用ファイル
 model_generate.py
 model_comparison.py
+model_comparison_second.py
 predict_pam_ridge_figure.py
 /MODELS/A
 /MODELS/B
