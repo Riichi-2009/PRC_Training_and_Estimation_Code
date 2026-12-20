@@ -35,13 +35,15 @@ Desktop.ini
 model_generate.py
 model_comparison.py
 model_comparison_second.py
+train_pam_ridge_tip_force_only.py
 predict_pam_ridge_figure.py
 /MODELS/A
 /MODELS/B
 /MODELS/C
 /MODELS/D
 /MODELS/E_Experiment_1
-/MODELS/E_Experiment_2
+/MODELS/E_Experiment_1_with_2_data
+/MODELS/E_Experiment_2_FC_unmodified
 
 /DATA/Estimation/30mm/pam_data_20261119_140749.csv
 /DATA/Estimation/30mm/pam_data_20261119_141215.csv
